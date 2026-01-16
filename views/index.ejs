@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/homebar.css" />
+  <link rel="stylesheet" href="/css/index.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+  <title>Costa Rica</title>
+
+</head>
+
+<body>
+  <%- include('homebar') %>
+  <div class="video-container">
+    <video autoplay muted loop playsinline preload="auto">
+      <source src="/videos/index.mp4" type="video/mp4" />
+      Votre navigateur ne supporte pas la lecture vidéo.
+    </video>
+    <a href="/quiz">
+      <button class="quiz">Commencer le quiz</button>
+    </a>
+
+  </div>
+
+  <%- include('footer') %>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Costa Rica</title>
+  <link rel="stylesheet" href="/css/quiz.css">
+  <link rel="stylesheet" href="/css/homebar.css" >
+  <link rel="stylesheet" href="/css/styles.css" >
+</head>
+<body>
+  <%- include('homebar'); %>
+
+  <div class="bg-halves" aria-hidden="true">
+    <div class="bg-half left" id="bgLeft">
+      <div class="bg-layer bg-current" id="bgLeftCurrent"></div>
+      <div class="bg-layer bg-next" id="bgLeftNext"></div>
+    </div>
+
+    <div class="bg-half right" id="bgRight">
+      <div class="bg-layer bg-current" id="bgRightCurrent"></div>
+      <div class="bg-layer bg-next" id="bgRightNext"></div>
+    </div>
+  </div>
+
+  <div class="page-layout">
+    <div class="quiz-container">
+      <h1>Découvre ton itinéraire idéal</h1>
+
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress"></div>
+        <img src="/images/surf.png" alt="Surfeur" id="surfer" class="surfer">
+      </div>
+
+      <div class="questions-wrapper">
+
+        <div class="question active" id="q1">
+          <p class="quiz-title">Tu préfères :</p>
+          <div class="choices">
+            <label><input type="radio" name="q1" value="A"> La plage</label>
+            <label><input type="radio" name="q1" value="B"> La montagne</label>
+          </div>
+        </div>
+
+        <div class="question" id="q2">
+          <p class="quiz-title">Ton type de voyage :</p>
+          <div class="choices">
+            <label><input type="radio" name="q2" value="A"> Détente</label>
+            <label><input type="radio" name="q2" value="B"> Aventure</label>
+          </div>
+        </div>
+
+        <div class="question" id="q3">
+          <p class="quiz-title">Ce qui t’attire le plus :</p>
+          <div class="choices">
+            <label><input type="radio" name="q3" value="A"> La mer</label>
+            <label><input type="radio" name="q3" value="B"> La jungle</label>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="result" id="result"></div>
+    </div>
+  </div>
+
+  <script>
+    const questions = document.querySelectorAll('.question');
+    const resultDiv = document.getElementById('result');
+    const progressFill = document.getElementById('progress');
+    const surfer = document.getElementById('surfer');
+    const totalQuestions = questions.length;
+    const answers = [];
+
+    const bg = {
+      left: {
+        current: document.getElementById('bgLeftCurrent'),
+        next: document.getElementById('bgLeftNext'),
+      },
+      right: {
+        current: document.getElementById('bgRightCurrent'),
+        next: document.getElementById('bgRightNext'),
+      },
+    };
+
+    const BG_BY_Q = {
+      q1: { left: "/images/plage.jpg", right: "/images/montagne.jpg" },
+      q2: { left: "/images/detente.jpg",  right: "/images/aventure.avif" },
+      q3: { left: "/images/mer.jpeg",   right: "/images/Jungle.jpg" },
+    };
+
+    function crossfadeSide(sideObj, newUrl) {
+      sideObj.next.style.backgroundImage = `url("${newUrl}")`;
+      sideObj.next.classList.add("is-visible");
+
+      setTimeout(() => {
+        sideObj.current.style.backgroundImage = `url("${newUrl}")`;
+        sideObj.next.classList.remove("is-visible");
+      }, 700);
+    }
+
+    function setBackgroundForQuestion(qId) {
+      const conf = BG_BY_Q[qId];
+      if (!conf) return;
+
+      crossfadeSide(bg.left, conf.left);
+      crossfadeSide(bg.right, conf.right);
+    }
+
+    setBackgroundForQuestion("q1");
+
+    questions.forEach((q, i) => {
+      q.querySelectorAll('input').forEach(input => {
+        input.addEventListener('change', () => {
+          answers[i] = input.value;
+
+          q.classList.remove('active');
+
+          const progress = ((i + 1) / totalQuestions) * 100;
+          progressFill.style.width = progress + "%";
+          surfer.style.left = `calc(${progress}% - 20px)`;
+
+          if (i + 1 < questions.length) {
+            const nextQ = questions[i + 1];
+            nextQ.classList.add('active');
+            setBackgroundForQuestion(nextQ.id); 
+          } else {
+            showResult();
+          }
+        });
+      });
+    });
+
+    function showResult() {
+  const countA = answers.filter(a => a === 'A').length;
+  const countB = answers.filter(a => a === 'B').length;
+
+  resultDiv.innerHTML = "";
+  resultDiv.style.display = "block";
+
+  const aResult = document.createElement("a");
+
+  const resultButton = document.createElement("button");
+  resultButton.className = "quiz-button";
+
+  if (countA > countB) {
+    resultButton.textContent = "Itinéraire 1 : Voyage Plage";
+    aResult.href = "/itineraire1";
+  } else {
+    resultButton.textContent = "Itinéraire 2 : Jungle et Montagne";
+    aResult.href = "/itineraire2";
+  }
+
+  resultDiv.appendChild(aResult);
+  aResult.appendChild(resultButton);
+
+  progressFill.style.width = "100%";
+  surfer.style.left = "calc(100% - 25px)";
+}
+
+  </script>
+
+    <%- include('footer') %>
+</body>
+
+
+</html>

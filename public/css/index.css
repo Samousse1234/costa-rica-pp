@@ -1,0 +1,43 @@
+
+.video-container{
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    z-index: 0;        
+  }
+.video-container h1{
+  background-color: transparent;
+  font-size: 10em;
+}
+.video-container video{
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+
+
+  
+  .quiz {
+    font-family: "Josefin Sans", sans-serif;
+    font-size: 3em;
+    color: white;
+    border: 5px solid white;
+    border-radius: 10px;
+    background-color: transparent;
+    position: absolute;
+    margin: auto;
+    padding: 20px 30px;
+    top:70%; 
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s;
+  }
+  .quiz:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+    cursor: pointer;
+  }
