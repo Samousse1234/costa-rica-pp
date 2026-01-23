@@ -1,0 +1,249 @@
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+:root{
+  --bg-base: #f9fffe;
+  --half-opacity: 0.5;  
+  --center-fade: 0.92;   
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-base);
+  overflow-x: hidden;
+}
+
+.bg-halves{
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bg-half{
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50vw;
+  overflow: hidden;
+}
+
+.bg-half.left{ left: 0; }
+.bg-half.right{ right: 0; }
+
+.bg-layer{
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: var(--half-opacity);
+  transform: scale(1.02);
+}
+
+.bg-layer.bg-next{
+  opacity: 0;
+}
+
+.bg-layer.bg-next.is-visible{
+  opacity: var(--half-opacity);
+}
+
+.bg-half.left::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(
+    to right,
+    rgba(249,255,254,0) 0%,
+    rgba(249,255,254,0.25) 35%,
+    rgba(249,255,254,var(--center-fade)) 100%
+  );
+}
+
+.bg-half.right::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(
+    to left,
+    rgba(249,255,254,0) 0%,
+    rgba(249,255,254,0.25) 35%,
+    rgba(249,255,254,var(--center-fade)) 100%
+  );
+}
+
+.page-layout{
+  position: relative;
+  z-index: 0; 
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: 110px 24px 40px;
+  box-sizing: border-box;
+}
+
+.quiz-container{
+  width: min(900px, 92vw);
+  border-radius: 22px;
+  padding: 2rem;
+  position: relative;
+
+  
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.10);
+}
+
+h1 {
+  color: #004D40;
+  margin: 0 0 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.progress-bar {
+  position: relative;
+  width: 100%;
+  height: 80px;
+  margin-bottom: 2rem;
+  background: transparent;
+}
+
+.progress-fill {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  height: 14px;
+  width: 0%;
+  background: linear-gradient(90deg, #00BFA5, #1DE9B6);
+  border-radius: 10px;
+  transition: width 0.6s ease;
+}
+
+.surfer {
+  position: absolute;
+  bottom: 35px;
+  left: 0;
+  width: 60px;
+  z-index: 2;
+  transition: left 0.6s ease;
+}
+
+.questions-wrapper{
+  position: relative;
+  min-height: 260px; 
+}
+
+.question{
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+  pointer-events: none;
+}
+
+.question.active{
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.quiz-title {
+  font-size: 2em;
+  text-align: center;
+  margin: 10px 0 24px;
+}
+
+.choices{
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+label{
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 2.2em;
+  color: #000;
+  border: 5px solid #000;
+  border-radius: 12px;
+  background: transparent;
+  padding: 20px 30px;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+  cursor: pointer;
+
+  width: 340px;
+  text-align: center;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+label:hover{
+  background: #000;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+label input[type="radio"]{
+  display: none;
+}
+
+label:has(input[type="radio"]:checked){
+  background: #000;
+  color: #fff;
+  transform: translateY(-2px) scale(1.03);
+}
+
+.result{
+  display: flex;
+  justify-content: center;
+  color: #2E7D32;
+  animation: fadeIn 0.5s ease forwards;
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.quiz-button {
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 2em;
+  font-weight: 300;
+  color: black;
+  border: 2px solid black;
+  border-radius: 10px;
+  background-color: transparent;
+  position: relative;
+  margin: auto;
+  padding: 20px 30px;
+  transform: translate(-50%, -50%);
+  transition: all 0.3s;
+  z-index: 2;
+}
+
+
+
+  
+
+.quiz-button:hover {
+  color: white;
+  background-color: black;
+  cursor: pointer;
+}
+
+@media (max-width: 900px){
+  .bg-halves{ display:none; } 
+  .quiz-container{
+    background: rgba(255,255,255,0.85);
+  }
+  label{
+    width: min(90vw, 420px);
+    font-size: 2em;
+  }
+}
